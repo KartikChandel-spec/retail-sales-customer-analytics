@@ -17,11 +17,13 @@ An online retailer wants to know what drives its revenue: which products and cou
 
 ## Project Structure
 retail-sales-customer-analytics/
-├── clean_data.py # data cleaning script
-├── data/raw/ # dataset instructions (data not committed)
-├── sql/ # SQL queries (coming next)
-├── powerbi/ # dashboard (coming next)
-└── README.md
+├── data/
+│   └── raw/
+│       └── README.md    # dataset download instructions (data not committed)
+├── .gitignore
+├── README.md
+└── clean_data.py        # data cleaning script
+```
 
 
 ## Data Cleaning (`clean_data.py`)
@@ -42,7 +44,7 @@ retail-sales-customer-analytics/
 1. Download the dataset from the link above and place `Online Retail.xlsx` in `data/raw/`.
 2. Install dependencies: `pip install pandas openpyxl`
 3. Run: `python clean_data.py`
-4. The cleaned file `online_retail_clean.csv` is created in the project folder.
+4. The cleaned file `online_retail_clean.csv` is created in the project folder (it is git-ignored).
 
 ## Key Insights
 *(added after the SQL and Power BI analysis)*
