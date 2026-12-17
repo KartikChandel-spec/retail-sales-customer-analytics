@@ -1,30 +1,36 @@
 # Retail Sales & Customer Analytics
 
-End-to-end data analytics project on an online retail dataset using **Python, SQL and Power BI**.
+End-to-end data analytics project on an online retail dataset using **Python, SQL (PostgreSQL) and Power BI**.
 
 ## Business Problem
 An online retailer wants to know what drives its revenue: which products and countries sell best, who its most valuable customers are, and how many customers come back.
 
 ## Dataset
-[UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail): about 540K transactions from a UK-based retailer, Dec 2010 to Dec 2011. See `data/raw/README.md` for setup.
+[UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail): about 540K transactions from a UK-based retailer, Dec 2010 to Dec 2011. Setup steps are in `data/raw/README.md`.
 
 ## Tools
 | Tool | Used for |
 |---|---|
 | Python (pandas) | Data cleaning and feature creation |
-| SQL | Business queries, customer analysis |
+| PostgreSQL | Business queries, RFM segmentation, cohort retention |
 | Power BI | Interactive dashboard |
 
 ## Project Structure
+```
 retail-sales-customer-analytics/
 ├── data/
 │   └── raw/
-│       └── README.md    # dataset download instructions (data not committed)
+│       └── README.md        # dataset download instructions (data not committed)
+├── sql/
+│   ├── 01_create_tables.sql # table schema
+│   └── 02_business_queries.sql  # KPIs, trends, RFM and cohort views
 ├── .gitignore
 ├── README.md
-└── clean_data.py        # data cleaning script
+└── clean_data.py            # data cleaning script
 ```
 
+## Workflow
+`Online Retail.xlsx` → **Python** (clean) → `online_retail_clean.csv` → **PostgreSQL** (`sales` table, analysis, views) → **Power BI** (dashboard)
 
 ## Data Cleaning (`clean_data.py`)
 | Step | Rule | Reason |
@@ -40,14 +46,30 @@ retail-sales-customer-analytics/
 
 **Note:** Removing rows with a missing CustomerID and cancelled invoices makes total revenue lower than the raw total.
 
+## SQL Analysis (`sql/`)
+- KPIs: revenue, orders, customers, average order value
+- Monthly revenue with month-over-month growth and running total
+- Top products, countries and customers (window functions: `LAG`, `RANK`, `NTILE`)
+- Revenue concentration and repeat vs one-time customers
+- `vw_customer_rfm`: RFM segmentation view(Query written by AI)
+- `vw_cohort_retention`: cohort retention view(Query written by AI)
+
+## Key Insights
+- The cleaned data covers **4,334 customers** and about **8.74M** in revenue.
+- **Champions are 31% of customers (1,335) but generate 75% of revenue.**
+- **At Risk customers (654) hold 11.9% of revenue**, making them the main win-back target.
+- *(More insights added after the remaining queries and the dashboard.)*
+
+## Recommendations
+- Reward and retain Champions with loyalty offers, since losing a few costs the most.
+- Run a win-back campaign for the At Risk segment.
+
 ## How to Run
 1. Download the dataset from the link above and place `Online Retail.xlsx` in `data/raw/`.
 2. Install dependencies: `pip install pandas openpyxl`
-3. Run: `python clean_data.py`
-4. The cleaned file `online_retail_clean.csv` is created in the project folder (it is git-ignored).
-
-## Key Insights
-*(added after the SQL and Power BI analysis)*
+3. Run: `python clean_data.py`. This creates `online_retail_clean.csv` in the project folder (git-ignored).
+4. In PostgreSQL, create a database `retail_analytics`, run `sql/01_create_tables.sql`, and import the CSV into the `sales` table.
+5. Run `sql/02_business_queries.sql`.
 
 ## Dashboard Preview
 *(screenshot added after the Power BI step)*
