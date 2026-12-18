@@ -3,7 +3,10 @@
 End-to-end data analytics project on an online retail dataset using **Python, SQL (PostgreSQL) and Power BI**.
 
 ## Business Problem
-An online retailer wants to know what drives its revenue: which products and countries sell best, who its most valuable customers are, and how many customers come back.
+The goal is to answer the questions a retailer would ask of its sales data: which products and countries drive revenue, who the most valuable customers are, and how many customers come back.
+
+## About This Project
+The dataset is from 2010-2011, so the findings describe that period and do not reflect today's market. I chose it because it is real transaction data from an actual retailer, with the problems real data has: missing customer IDs, cancelled orders, duplicates and non-product entries. Recent retail datasets of this size are not freely available, so I used this one to show the full workflow I can handle: cleaning with Python, analysis in SQL, and a Power BI dashboard.
 
 ## Dataset
 [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail): about 540K transactions from a UK-based retailer, Dec 2010 to Dec 2011. Setup steps are in `data/raw/README.md`.
