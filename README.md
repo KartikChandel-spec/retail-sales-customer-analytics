@@ -72,4 +72,5 @@ retail-sales-customer-analytics/
 5. Run `sql/02_business_queries.sql`.
 
 ## Dashboard Preview
-*(screenshot added after the Power BI step)*
+<img width="1330" height="742" alt="image" src="https://github.com/user-attachments/assets/2790cf20-b664-4b7f-b619-7fe55b66d78c" />
+
